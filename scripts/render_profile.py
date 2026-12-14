@@ -45,31 +45,31 @@ NOT_CODE = {"TeX", "HTML", "CSS", "Makefile", "CMake", "Batchfile", "PowerShell"
 
 # ---------------------------------------------------------------- content
 NAME = "HANNA KURIAN"
-TITLE = "TECHNO-COMMERCIAL ENGINEER"
+TITLES = ["ASPIRING EMBEDDED ENGINEER", "ASPIRING TEST ENGINEER", "EMBEDDED TEST ENGINEER"]
 SUBTITLE = "ECE · EMBEDDED SYSTEMS · MACHINE LEARNING"
 ROLES = [
-    "TECHNICAL ⇄ COMMERCIAL TRANSLATION",
-    "CHANNEL & PARTNER ENABLEMENT",
-    "PRE-SALES DEMOS & PROPOSALS",
-    "SERVICE & AFTER-SALES COORDINATION",
-    "EMBEDDED PROTOTYPING · ESP32",
+    "EMBEDDED PROTOTYPING · ESP32 · ARDUINO",
+    "SENSOR INTERFACING · UART · RFID",
+    "BUILD → TEST → DEBUG → VALIDATE",
+    "FIELD ISSUE TRIAGE WITH ENGINEERING",
+    "WIRELESS LINKS · LI-FI",
     "COMPUTER VISION · YOLO · CNN",
 ]
 STATUS = [
     ("NOW", "YUDU ROBOTICS"),
     ("BASE", "BANGALORE, IN"),
-    ("FOCUS", "ROBOTICS · STEM"),
+    ("FOCUS", "EMBEDDED · TEST"),
 ]
-CHAIN = ["NEED", "REQUIREMENT", "SOLUTION", "DEMO", "PARTNER"]
+CHAIN = ["SPEC", "BUILD", "TEST", "DEBUG", "VALIDATE"]
 
 # (kicker, title, lines, colour); lines stay <= 26 chars to fit both layouts.
 CARDS = [
-    ("01 / FIELD", "TECHNO-COMMERCIAL",
-     ["requirement → solution", "demos · proposals", "service coordination"], TEAL),
-    ("02 / HARDWARE", "EMBEDDED",
+    ("01 / HARDWARE", "EMBEDDED",
      ["ESP32 · ESP-IDF", "Arduino Uno · Mega", "Li-Fi · UART · RFID"], AMBER),
-    ("03 / INTELLIGENCE", "AI · VISION",
+    ("02 / INTELLIGENCE", "AI · VISION",
      ["YOLOv5 · OpenCV", "CNN · ResNet", "Python · Flask"], ROSE),
+    ("03 / FIELD", "YUDU ROBOTICS",
+     ["customer requirements", "demos · proposals", "service issue triage"], TEAL),
     ("04 / RECOGNITION", "TRACK RECORD",
      ["SIH 2024 Grand Finalist", "Industry Challenge win", "2 research papers"], BLUE),
 ]
@@ -195,18 +195,23 @@ def panel(x, y, w, h, label=None, size=10):
     return out
 
 
-def role_cycler(x, y, size, step=2.6):
-    n, total = len(ROLES), len(ROLES) * step
+def cycler(x, y, size, items, color, step, spacing=1):
+    """Show one item at a time, cross-fading through the list forever."""
+    n, total = len(items), len(items) * step
     a = 1 / n
     kt = f"0;{a*0.08:.4f};{a*0.92:.4f};{a:.4f};1"
-    out = [t(x, y, "▸", size, AMBER, 700)]
-    for i, role in enumerate(ROLES):
+    out = []
+    for i, item in enumerate(items):
         out.append(
-            f'<text x="{x + size*1.4:.1f}" y="{y}" font-size="{size}" fill="{AMBER}" font-weight="700" '
-            f'letter-spacing="1" opacity="0">{escape(role)}'
+            f'<text x="{x:.1f}" y="{y}" font-size="{size}" fill="{color}" font-weight="700" '
+            f'letter-spacing="{spacing}" opacity="0">{escape(item)}'
             f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="{kt}" dur="{total}s" '
             f'begin="{i*step}s" repeatCount="indefinite"/></text>')
     return "".join(out)
+
+
+def role_cycler(x, y, size, step=2.6):
+    return t(x, y, "▸", size, AMBER, 700) + cycler(x + size * 1.4, y, size, ROLES, AMBER, step)
 
 
 def status_block(x, y, w, size, lh):
@@ -312,7 +317,7 @@ def scope(x, y, w, h, weekly, size, label_size, total):
                f'fill="freeze"/></path>')
     # sweeping scan line
     out.append(f'<rect y="{py}" width="40" height="{ph}" fill="url(#glow)" opacity=".18">'
-               f'<animate attributeName="x" values="{px-40};{px+pw}" dur="3.5s" repeatCount="indefinite"/></rect>')
+               f'<animate attributeName="x" values="{px};{px+pw-40}" dur="3.5s" repeatCount="indefinite"/></rect>')
     return "".join(out)
 
 
@@ -335,8 +340,8 @@ def svg_open(w, h, alt):
             f'role="img" aria-label="{escape(alt)}" font-family="{MONO}">')
 
 
-ALT = ("Hanna Kurian, techno-commercial engineer: ECE graduate working across robotics sales and "
-       "service, with embedded systems (ESP32, Arduino) and machine learning (YOLO, CNN) projects. "
+ALT = ("Hanna Kurian, aspiring embedded and test engineer: ECE graduate with embedded systems "
+       "(ESP32, Arduino) and machine learning (YOLO, CNN) projects and field experience at Yudu Robotics. "
        "Animated card with live GitHub stats.")
 
 
@@ -345,7 +350,7 @@ def render_desktop(s):
     W, H = 1000, 610
     o = [svg_open(W, H, ALT), defs(W, H)]
     o.append(f'<g opacity="0">{fade(0)}' + t(40, 72, NAME, 42, TEXT, 800, extra='letter-spacing="3"') + "</g>")
-    o.append(t(40, 104, TITLE, 17, TEAL, 700, extra='letter-spacing="2"'))
+    o.append(cycler(40, 104, 17, TITLES, TEAL, 3.2, 2))
     o.append(t(40, 128, SUBTITLE, 13, MUTED, 400, extra='letter-spacing="1"'))
     o.append(role_cycler(40, 162, 14))
     o.append(status_block(690, 34, 270, 12, 24))
@@ -372,7 +377,7 @@ def render_mobile(s):
     W, H = 600, 1296
     o = [svg_open(W, H, ALT), defs(W, H)]
     o.append(f'<g opacity="0">{fade(0)}' + t(36, 84, NAME, 44, TEXT, 800, extra='letter-spacing="2"') + "</g>")
-    o.append(t(36, 120, TITLE, 20, TEAL, 700, extra='letter-spacing="1.5"'))
+    o.append(cycler(36, 120, 20, TITLES, TEAL, 3.2, 1.5))
     o.append(t(36, 148, SUBTITLE, 15, MUTED))
     o.append(role_cycler(36, 186, 16))
     o.append(status_block(36, 214, 528, 16, 30))

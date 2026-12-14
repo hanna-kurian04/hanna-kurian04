@@ -45,7 +45,7 @@ NOT_CODE = {"TeX", "HTML", "CSS", "Makefile", "CMake", "Batchfile", "PowerShell"
 
 # ---------------------------------------------------------------- content
 NAME = "HANNA KURIAN"
-TITLES = ["ASPIRING EMBEDDED ENGINEER", "ASPIRING TEST ENGINEER", "EMBEDDED TEST ENGINEER"]
+TITLES = ["TECHNO-COMMERCIAL ENGINEER"]
 SUBTITLE = "ECE · EMBEDDED SYSTEMS · MACHINE LEARNING"
 ROLES = [
     "EMBEDDED PROTOTYPING · ESP32 · ARDUINO",
@@ -197,6 +197,8 @@ def panel(x, y, w, h, label=None, size=10):
 
 def cycler(x, y, size, items, color, step, spacing=1):
     """Show one item at a time, cross-fading through the list forever."""
+    if len(items) == 1:  # nothing to cycle: plain, always-visible text
+        return t(x, y, items[0], size, color, 700, extra=f'letter-spacing="{spacing}"')
     n, total = len(items), len(items) * step
     a = 1 / n
     kt = f"0;{a*0.08:.4f};{a*0.92:.4f};{a:.4f};1"
@@ -340,7 +342,7 @@ def svg_open(w, h, alt):
             f'role="img" aria-label="{escape(alt)}" font-family="{MONO}">')
 
 
-ALT = ("Hanna Kurian, aspiring embedded and test engineer: ECE graduate with embedded systems "
+ALT = ("Hanna Kurian, techno-commercial engineer: ECE graduate with embedded systems "
        "(ESP32, Arduino) and machine learning (YOLO, CNN) projects and field experience at Yudu Robotics. "
        "Animated card with live GitHub stats.")
 

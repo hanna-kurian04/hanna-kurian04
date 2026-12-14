@@ -45,7 +45,7 @@ NOT_CODE = {"TeX", "HTML", "CSS", "Makefile", "CMake", "Batchfile", "PowerShell"
 
 # ---------------------------------------------------------------- content
 NAME = "HANNA KURIAN"
-TITLES = ["TECHNO-COMMERCIAL ENGINEER"]
+TITLES = ["EMBEDDED ENGINEER"]
 SUBTITLE = "ECE · EMBEDDED SYSTEMS · MACHINE LEARNING"
 ROLES = [
     "EMBEDDED PROTOTYPING · ESP32 · ARDUINO",
@@ -342,7 +342,7 @@ def svg_open(w, h, alt):
             f'role="img" aria-label="{escape(alt)}" font-family="{MONO}">')
 
 
-ALT = ("Hanna Kurian, techno-commercial engineer: ECE graduate with embedded systems "
+ALT = ("Hanna Kurian, embedded engineer: ECE graduate with embedded systems "
        "(ESP32, Arduino) and machine learning (YOLO, CNN) projects and field experience at Yudu Robotics. "
        "Animated card with live GitHub stats.")
 
